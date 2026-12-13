@@ -1,0 +1,541 @@
+@layer primereact {
+    #telefonprotokoll-table.p-datatable.p-datatable-striped .p-datatable-tbody > tr.p-row-oddWeekOfYear:first-child {
+        box-shadow: inset 0 0.5px 0 0 #ccc3b0, inset 0 -0.2px 0 0 #ccc3b0 !important;
+        background: #fff4eb;
+        color: #333;
+    }
+    #telefonprotokoll-table.p-datatable.p-datatable-striped .p-datatable-tbody > tr:not(.p-row-oddWeekOfYear):first-child {
+        box-shadow: inset 0 0.5px 0 0 #b0bccc, inset 0 -0.2px 0 0 #b0bccc !important;
+        background: #fff4eb;
+        color: #333;
+    }
+    #telefonprotokoll-table.p-datatable.p-datatable-striped .p-datatable-tbody > tr.p-row-oddWeekOfYear:first-child:hover {
+        box-shadow: inset 0 1.1px 0 0 #ffc340, inset 0 -1px 0 0 #ffc340 !important;
+        background: #ffebd4;
+        color: #000;
+    }
+    #telefonprotokoll-table.p-datatable.p-datatable-striped .p-datatable-tbody > tr:not(.p-row-oddWeekOfYear):first-child:hover {
+        box-shadow: inset 0 1.1px 0 0 #83c8ff, inset 0 -1px 0 0 #83c8ff !important;
+        background: #d4ecff;
+        color: #000;
+    }
+    #telefonprotokoll-table.p-datatable.p-datatable-striped .p-datatable-tbody > tr.p-highlight:first-child {
+        box-shadow: inset 0 1.5px 0 0 #00c0c9, inset 0 -1.5px 0 0 #00c0c9 !important;
+        background: #ECFEFF !important;
+        color: #0e7490;
+    }
+    #telefonprotokoll-table.p-datatable.p-datatable-striped .p-datatable-tbody > tr.p-highlight:first-child:hover {
+        box-shadow: inset 0 1.5px 0 0 #00c0c9, inset 0 -1.5px 0 0 #00c0c9 !important;
+        background: #ECFEFF !important;
+        color: #0e7490;
+    }
+
+    #telefonprotokoll-table.p-datatable.p-datatable-striped .p-datatable-tbody > tr.p-row-oddWeekOfYear.p-row-odd {
+        box-shadow: inset 0 0.2px 0 0 #ccc3b0, inset 0 -0.2px 0 0 #ccc3b0;
+        background: #fff4eb;
+        color: #333;
+    }
+    #telefonprotokoll-table.p-datatable.p-datatable-striped .p-datatable-tbody > tr.p-row-oddWeekOfYear:not(.p-row-odd) {
+        box-shadow: inset 0 0.2px 0 0 #ccc3b0, inset 0 -0.2px 0 0 #ccc3b0;
+        background: #fffaf5;
+        color: #333;
+    }
+    #telefonprotokoll-table.p-datatable.p-datatable-selectable .p-datatable-tbody > tr.p-selectable-row.p-row-oddWeekOfYear:not(.p-highlight):not(.p-datatable-emptymessage):hover {
+        box-shadow: inset 0 1px 0 0 #ffc340, inset 0 -1px 0 0 #ffc340;
+        background: #ffebd4;
+        color: #000;
+    }
+    #telefonprotokoll-table.p-datatable.p-datatable-striped .p-datatable-tbody > tr.p-row-odd:not(.p-row-oddWeekOfYear) {
+        box-shadow: inset 0 0.2px 0 0 #b0bccc, inset 0 -0.2px 0 0 #b0bccc;
+        background: #ecf6ff;
+        color: #333;
+    }
+    #telefonprotokoll-table.p-datatable.p-datatable-striped .p-datatable-tbody > tr:not(.p-row-oddWeekOfYear):not(.p-row-odd) {
+        box-shadow: inset 0 0.2px 0 0 #b0bccc, inset 0 -0.2px 0 0 #b0bccc;
+        background: #f5fbff;
+        color: #333;
+    }
+    #telefonprotokoll-table.p-datatable.p-datatable-selectable .p-datatable-tbody > tr.p-selectable-row:not(.p-row-oddWeekOfYear):not(.p-highlight):not(.p-datatable-emptymessage):hover {
+        box-shadow: inset 0 1px 0 0 #83c8ff, inset 0 -1px 0 0 #83c8ff;
+        background: #d4ecff;
+        color: #000;
+    }
+
+    #telefonprotokoll-table.p-datatable.p-datatable-striped .p-datatable-tbody > tr.p-highlight {
+        box-shadow: inset 0 1.5px 0 0 #00c0c9, inset 0 -1.5px 0 0 #00c0c9 !important;
+        background: #ECFEFF !important;
+        color: #0e7490;
+    }
+
+/*    .p-datatable .p-datatable-tbody > tr.p-highlight {
+        background: #e00053;
+        color: #0e7490;
+    }*/
+
+/*    .p-datatable.p-datatable-selectable-cell .p-datatable-tbody > tr.p-selectable-row > td.p-selectable-cell:not(.p-highlight):hover {
+        background: #d8d8d8;
+        color: #000000;
+    }*/
+
+
+
+
+    #maklerliste-table.p-datatable.p-datatable-striped .p-datatable-tbody > tr:first-child {
+        box-shadow: inset 0 0.5px 0 0 #c4c4c4, inset 0 -0.2px 0 0 #d7d7d7 !important;
+    }
+    #maklerliste-table.p-datatable.p-datatable-striped .p-datatable-tbody > tr:first-child:hover {
+        box-shadow: inset 0 1.1px 0 0 #a8a59e, inset 0 -0.5px 0 0 #a8a59e !important;
+        color: #000;
+    }
+
+    #maklerliste-table.p-datatable.p-datatable-striped .p-datatable-tbody > tr.p-row-odd {
+        box-shadow: inset 0 0.2px 0 0 #d7d7d7, inset 0 -0.2px 0 0 #d7d7d7;
+        background: #F8F8FA;
+        color: #333;
+    }
+    #maklerliste-table.p-datatable.p-datatable-striped .p-datatable-tbody > tr:not(.p-row-odd) {
+        box-shadow: inset 0 0.2px 0 0 #d7d7d7, inset 0 -0.2px 0 0 #d7d7d7;
+        background: #fff;
+        color: #333;
+    }
+    #maklerliste-table.p-datatable.p-datatable-selectable .p-datatable-tbody > tr.p-selectable-row:not(.p-highlight):not(.p-datatable-emptymessage):hover {
+        box-shadow: inset 0 0.5px 0 0 #a8a59e, inset 0 -0.5px 0 0 #a8a59e;
+        background: #efeff1;
+        color: #000;
+    }
+
+    #maklerliste-table.p-datatable.p-datatable-striped .p-datatable-tbody > tr.p-highlight {
+        box-shadow: inset 0 1.5px 0 0 #00c0c9, inset 0 -1.5px 0 0 #00c0c9 !important;
+        background: #ECFEFF !important;
+        color: #0e7490;
+    }
+    #maklerliste-table.p-datatable.p-datatable-striped .p-datatable-tbody > tr.p-highlight:first-child {
+        box-shadow: inset 0 1.5px 0 0 #00c0c9, inset 0 -1.5px 0 0 #00c0c9 !important;
+        background: #ECFEFF !important;
+        color: #0e7490;
+    }
+    #maklerliste-table.p-datatable.p-datatable-striped .p-datatable-tbody > tr.p-highlight:first-child:hover {
+        box-shadow: inset 0 1.5px 0 0 #00c0c9, inset 0 -1.5px 0 0 #00c0c9 !important;
+        background: #ECFEFF !important;
+        color: #0e7490;
+    }
+
+
+
+
+    input.p-inputnumber-input.p-inputtext {
+        padding-top: unset;
+        padding-bottom: unset;
+        padding-left: 4px;
+        border: unset;
+        max-width: 153.88px;
+    }
+
+    span.p-inputnumber {
+        max-width: 153.88px;
+    }
+
+    input.p-inputtext {
+        padding-top: unset;
+        padding-bottom: unset;
+        padding-left: 4px;
+        border: unset;
+        max-width: 213.416px;
+    }
+
+    .p-inputtext:enabled:focus {
+        box-shadow: 0 0 0 0.1rem #a5f3fc;
+    }
+
+    .p-datatable-selectable .p-selectable-row,
+    .p-datatable-selectable-cell .p-selectable-cell {
+        cursor: default !important;
+    }
+
+    .p-datatable .p-datatable-tbody > tr.p-highlight {
+        cursor: pointer !important;
+    }
+
+    /* Hide header */
+    /*.p-datatable-header {display: none !important;}*/
+    .p-button {
+        padding: 0.3rem 0.75rem;
+    }
+
+    .p-multiselect {
+        width: 213px;
+    }
+
+    .p-multiselect-items-wrapper {
+        max-height: 750px !important;
+    }
+
+    .p-datatable.p-datatable-sm .p-datatable-header {
+        padding: 0.3rem 0.5rem;
+        border-top: 1px solid #83B56E;
+    }
+
+    .p-inputwrapper-filled.p-multiselect.p-multiselect-chip .p-multiselect-label {
+        padding: 0.2rem 0.75rem;
+    }
+
+    .p-multiselect.p-multiselect-chip .p-multiselect-token {
+        padding: 0.075rem 0.75rem;
+    }
+
+    .p-inputtext:enabled:hover {
+        border-color: #06b6d4;
+    }
+
+    .p-inputtext:enabled:focus {
+        outline: 0 none;
+        outline-offset: 0;
+        box-shadow: 0 0 0 0.1rem #06b6d4;
+        border-color: #06b6d4;
+    }
+
+    .field > label {
+        font-family: 'Roboto', sans-serif;
+        font-size: 14px;
+        font-weight: bold;
+        letter-spacing: 0.05em;
+    }
+
+    /*.p-dropdown {
+        background: unset;
+    }*/
+
+    .p-dropdown-label {
+        padding-top: 4px;
+        padding-bottom: 4px;
+    }
+
+    .p-dropdown-items-wrapper {
+        max-height: 350px !important;
+    }
+
+    input.p-inputtext {
+        padding-top: 4px;
+        padding-bottom: 4px;
+        border: 1px solid #D1D5DB;
+        max-width: unset;
+    }
+
+    .p-dropdown-panel .p-dropdown-items .p-dropdown-item {
+        padding: 4px 1.25rem;
+    }
+
+    #marketingkanal .p-dropdown-label {
+        width: 110px;
+    }
+
+    #auftrag .p-dropdown-label {
+        width: 245px;
+    }
+
+    #angebotsstatus .p-dropdown-label {
+        width: 160px;
+    }
+
+    #angebotsstatus .p-dropdown-label.p-inputtext {
+        /*background-color: red;*/
+    }
+
+    .p-dropdown-panel.p-component.p-ripple-disabled.p-connected-overlay-enter-done .p-dropdown-item-label {
+        /*background-color: greenyellow;*/
+    }
+
+    .panel-angebotsstatus #dropdownItem_0 > .p-dropdown-item-label {
+        padding: 0 0.4rem;
+        border-radius: 0.25rem;
+    }
+
+    .panel-angebotsstatus #dropdownItem_1 > .p-dropdown-item-label {
+        background-color: #ffff99;
+        padding: 0 0.4rem;
+        border-radius: 0.25rem;
+    }
+
+    .panel-angebotsstatus #dropdownItem_2 > .p-dropdown-item-label {
+        background-color: #92D050;
+        padding: 0 0.4rem;
+        border-radius: 0.25rem;
+    }
+
+    .panel-angebotsstatus #dropdownItem_3 > .p-dropdown-item-label {
+        background-color: #db3c28;
+        padding: 0 0.4rem;
+        border-radius: 0.25rem;
+    }
+
+    .panel-angebotsstatus #dropdownItem_4 > .p-dropdown-item-label {
+        background-color: #FFC000;
+        padding: 0 0.4rem;
+        border-radius: 0.25rem;
+    }
+
+    .panel-angebotsstatus > div > ul > li:nth-child(1) > span {
+        padding: 0 0.4rem;
+        border-radius: 0.25rem;
+    }
+    .panel-angebotsstatus > div > ul > li:nth-child(2) > span {
+        background-color: #ffff99;
+        padding: 0 0.4rem;
+        border-radius: 0.25rem;
+    }
+    .panel-angebotsstatus > div > ul > li:nth-child(3) > span {
+        background-color: #92D050;
+        padding: 0 0.4rem;
+        border-radius: 0.25rem;
+    }
+    .panel-angebotsstatus > div > ul > li:nth-child(4) > span {
+        background-color: #db3c28;
+        padding: 0 0.4rem;
+        border-radius: 0.25rem;
+    }
+    .panel-angebotsstatus > div > ul > li:nth-child(5) > span {
+        background-color: #FFC000;
+        padding: 0 0.4rem;
+        border-radius: 0.25rem;
+    }
+
+
+    .p-tooltip .p-tooltip-text {
+        background: #06B6D4 !important;
+        color: #ffffff !important;
+        padding: 0.75rem 0.75rem;
+        box-shadow: 0 2px 12px 0 rgba(0, 0, 0, 0.1);
+        border-radius: 6px;
+    }
+
+    .p-dialog .p-dialog-header {
+        border-top-right-radius: 12px;
+        border-top-left-radius: 12px;
+    }
+
+    .p-dialog .p-dialog-footer {
+        border-bottom-right-radius: 12px;
+        border-bottom-left-radius: 12px;
+    }
+
+    .p-dialog .p-dialog-header {
+        background: #f7feff;
+    }
+
+    .p-dialog .p-dialog-content {
+        background: #f7feff;
+    }
+
+    .p-dialog .p-dialog-footer {
+        background: #f7feff;
+    }
+
+    .p-inputtext {
+        background: #fcfcfc;
+    }
+
+    .p-paginator .p-dropdown-label {
+        line-height: 38px;
+    }
+
+    #angebotsstatus {
+        background-color: #fcfcfc;
+    }
+
+    .dropdown-anrede .p-dropdown-label {
+        padding-top: 1px;
+        padding-bottom: 1px
+    }
+
+    #raus > div.p-checkbox-box {
+        width: 33px;
+        height: 33px;
+        flex-shrink: 0;
+        border: 1px solid #D1D5DB;
+    }
+
+    #raus > div.p-checkbox-box > svg {
+        width: 25px;
+        height: 25px;
+    }
+    #kaeufer_vorh > div.p-checkbox-box {
+        width: 33px;
+        height: 33px;
+        flex-shrink: 0;
+        border: 1px solid #D1D5DB;
+    }
+
+    #kaeufer_vorh > div.p-checkbox-box > svg {
+        width: 25px;
+        height: 25px;
+    }
+
+    .th-tooltip > .p-tooltip-arrow {
+
+    }
+
+    .th-tooltip > .p-tooltip-text {
+        background: #ffffff !important;
+        color: #000000 !important;
+        padding: 0.2rem 0.5rem;
+        box-shadow: 0 2px 12px 0 rgba(0, 0, 0, 0.1);
+        border-radius: 6px;
+        border: 1.5px solid #474747;
+    }
+
+    #btnClearAllFilters {
+        top: 4px;
+    }
+
+    .btnClearAllFilters_tooltip > .p-tooltip-text {
+        background: #ffffff !important;
+        color: #009eb9 !important;
+        padding: 0.2rem 0.5rem;
+        box-shadow: 0 2px 12px 0 rgba(0, 0, 0, 0.1);
+        border-radius: 6px;
+        border: 1.5px solid #06B6D4;
+    }
+
+    .anvnb-tooltip {
+        max-width: 500px;
+    }
+
+    th.col_preis {
+        font-family: "Inter var", sans-serif !important;
+    }
+
+    .p-button.p-button-icon-only {
+        padding: 0 0;
+    }
+
+    .editor-cl-versand .ql-container {
+        background-color: #fff;
+    }
+
+    .editor-cl-versand .ql-toolbar {
+        background-color: #f3f3f3;
+    }
+
+    #uebersicht-table1 table tbody tr:last-child td > div {
+        font-size: 17px !important;
+        font-weight: bold !important;
+        font-family: "Inter var", sans-serif !important;
+    }
+
+    #uebersicht-table1 table tbody tr:last-child td:last-child > div {
+        font-size: 20px !important;
+        line-height: 20px;
+        border-bottom: 2px solid #444;
+        color: #444;
+        padding: 0;
+    }
+
+    #uebersicht-table1 table tbody tr:last-child td:first-child {
+        font-weight: bold;
+        color: #333;
+    }
+
+    #uebersicht-table2 table tbody tr:last-child td > div {
+        font-size: 17px !important;
+        font-weight: bold !important;
+        font-family: "Inter var", sans-serif !important;
+    }
+
+    #uebersicht-table2 table tbody tr:last-child td:last-child > div {
+        font-size: 20px !important;
+        line-height: 20px;
+        border-bottom: 2px solid #444;
+        color: #444;
+        padding: 0;
+    }
+
+    #uebersicht-table2 table tbody tr:last-child td:first-child {
+        font-weight: bold;
+        color: #333;
+    }
+
+    .dp_month > div.p-dropdown-items-wrapper {
+        max-height: 440px !important;
+    }
+
+    .dp_year > div.p-dropdown-items-wrapper {
+        max-height: 440px !important;
+    }
+
+    .errormessage {
+        color: #a00000;
+        font-size: 12px;
+        letter-spacing: 0.05em;
+    }
+
+    .p-multiselect .p-multiselect-label {
+        padding: 0.2rem 0.5rem;
+        text-align: left;
+    }
+
+    .p-datatable.p-datatable-sm .p-datatable-thead > tr:nth-child(2) > th {
+        padding: 0 0.5rem 0.5rem 0.5rem;
+    }
+
+    .p-column-filter-row .p-column-filter-clear-button {
+        margin-left: 0;
+    }
+
+    .p-multiselect-trigger {
+        justify-content: right !important;
+    }
+    .p-multiselect-trigger > svg {
+        margin-right: 0.5rem;
+    }
+
+    .p-multiselect:not(.p-disabled).p-focus {
+        outline: 0 none;
+        outline-offset: 0;
+        box-shadow: 0 0.07rem 0 0.07rem #a5f3fc;
+        border-color: #06b6d4;
+    }
+
+    .p-column-filter-row .p-column-filter-element {
+        flex-grow: 0;
+        flex-shrink: 1;
+        flex-basis: auto;
+    }
+
+    .p-dropdown-panel .p-dropdown-header {
+        color: #727986;
+    }
+
+    #telefonprotokoll-table .p-virtualscroller > table > thead > tr:nth-child(1) > th {
+        padding-bottom: 0.1rem;
+    }
+
+    .p-button.p-button-secondary:enabled:focus {
+        box-shadow: unset;
+    }
+
+    .th_id .p-button.p-button-secondary.p-button-text:not(:disabled):active {
+        background: unset;
+    }
+    .th_datum .p-button.p-button-secondary.p-button-text:not(:disabled):active {
+        background: unset;
+    }
+
+    .sortButton {
+        cursor: pointer;
+        margin-left: 0.2rem;
+    }
+
+    .p-dropdown:not(.p-disabled).p-focus {
+        box-shadow: 0 0 0 0.1rem #06b6d4;
+    }
+
+    .p-dropdown.p-invalid.p-component {
+        outline: 0 none !important;
+        outline-offset: 0 !important;
+        box-shadow: 0 0 0 0.1rem #06b6d4 !important;
+        border-color: #E7000B !important;
+        border-width: 2px !important;
+    }
+
+}
+
