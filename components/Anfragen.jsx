@@ -69,6 +69,12 @@ export default function Anfragen({
     const debouncedSearchTerm = useDebounce(searchTerm, 500);
     const previousSearchTermRef = useRef('');
 
+    const [plz, setPlz] = useState('');
+    const debouncedPlz = useDebounce(plz, 500, 2);
+
+    const [ort, setOrt] = useState('');
+    const debouncedOrt = useDebounce(ort, 500, 2);
+
     const [selectedOptionsMarketingkanal, setselectedOptionsMarketingkanal] = useState([]);
     const [selectedOptionsAngebotsstatus, setSelectedOptionsAngebotsstatus] = useState([]);
     const [selectedOptionsAuftrag, setSelectedOptionsAuftrag] = useState([]);
@@ -119,7 +125,7 @@ export default function Anfragen({
     }*/
 
     const pageSize = "30";
-    const fetchAllEntries = async (year, monthNum, searchTerm, selectedOptionsMarketingkanal, selectedOptionsAngebotsstatus, selectedOptionsAuftrag, selectedVermittler, orderBy, sortOrder, pageSize, cursor) => {
+    const fetchAllEntries = async (year, monthNum, searchTerm, plz, ort, selectedOptionsMarketingkanal, selectedOptionsAngebotsstatus, selectedOptionsAuftrag, selectedVermittler, orderBy, sortOrder, pageSize, cursor) => {
         if (year == "----") year = "all";
         if (monthNum == "00") monthNum = "all";
         const response = await api.get("api/getEntries", {
@@ -127,6 +133,8 @@ export default function Anfragen({
                 year: year,
                 month: monthNum,
                 searchTerm: searchTerm,
+                plz: plz,
+                ort: ort,
                 optMarketingkanal: selectedOptionsMarketingkanal,
                 optAngebotsstatus: selectedOptionsAngebotsstatus,
                 optAuftrag: selectedOptionsAuftrag,
@@ -140,7 +148,7 @@ export default function Anfragen({
         return response.data;
     }
     const fetchPages = ({pageParam = null}) => {
-        return fetchAllEntries(selectedYear, selectedMonth?.value, debouncedSearchTerm, selectedOptionsMarketingkanal, selectedOptionsAngebotsstatus, selectedOptionsAuftrag, selectedVermittler, orderBy, sortOrder, pageSize, pageParam);
+        return fetchAllEntries(selectedYear, selectedMonth?.value, debouncedSearchTerm, debouncedPlz, debouncedOrt, selectedOptionsMarketingkanal, selectedOptionsAngebotsstatus, selectedOptionsAuftrag, selectedVermittler, orderBy, sortOrder, pageSize, pageParam);
     }
     const {
         data: eintraege,
@@ -154,7 +162,7 @@ export default function Anfragen({
         isRefetching: isRefetching_allEntries,
         refetch: refetch_allEntries,
     } = useInfiniteQuery({
-        queryKey: ["allEntriesTelefonprotokoll", selectedYear, selectedMonth?.value, debouncedSearchTerm, selectedOptionsMarketingkanal, selectedOptionsAngebotsstatus, selectedOptionsAuftrag, selectedVermittler, orderBy, sortOrder, pageSize],
+        queryKey: ["allEntriesTelefonprotokoll", selectedYear, selectedMonth?.value, debouncedSearchTerm, debouncedPlz, debouncedOrt, selectedOptionsMarketingkanal, selectedOptionsAngebotsstatus, selectedOptionsAuftrag, selectedVermittler, orderBy, sortOrder, pageSize],
         queryFn: fetchPages,
         initialPageParam: null,
         getNextPageParam: (lastPage) => lastPage?.next_cursor ?? null,
@@ -297,6 +305,44 @@ export default function Anfragen({
         );
     };
 
+
+    const plzRowFilterTemplate = () => {
+        return (
+            <div className="flex items-center align-middle gap-1">
+                <InputText className="pl-1! w-[80px]! h-[30.4px]!" value={plz} onChange={onPlzChange}
+                           placeholder="PLZ ..."/>
+                {plz.length != 0 &&
+                    <Button icon="pi pi-filter-slash"
+                            className="h-[24px]! w-[24px]!"
+                            onClick={() => setPlz('')}
+                            rounded
+                            text
+                        //raised
+                            severity="secondary"
+                            aria-label="Clear Filter"/>}
+            </div>
+        );
+    };
+
+    const ortRowFilterTemplate = () => {
+        return (
+            <div className="flex items-center align-middle gap-1">
+                <InputText className="pl-1! w-[160px]! h-[30.4px]!" value={ort} onChange={onOrtChange}
+                           placeholder="Ort ..."/>
+                {ort.length != 0 &&
+                    <Button icon="pi pi-filter-slash"
+                            className="h-[24px]! w-[24px]!"
+                            onClick={() => setOrt('')}
+                            rounded
+                            text
+                        //raised
+                            severity="secondary"
+                            aria-label="Clear Filter"/>}
+            </div>
+        );
+    };
+
+
     const angebotsstatus_bezeichnungItemTemplate = (option) => {
         return (
             <div className="flex align-items-center gap-2">
@@ -435,6 +481,8 @@ export default function Anfragen({
     };
 
     const clearAllFilters = () => {
+        setPlz('');
+        setOrt('');
         setselectedOptionsMarketingkanal([]);
         setSelectedOptionsAngebotsstatus([]);
         setSelectedOptionsAuftrag([]);
@@ -444,7 +492,7 @@ export default function Anfragen({
     const idRowFilterTemplate = () => {
         return (
             <>
-                {[selectedOptionsMarketingkanal, selectedOptionsAngebotsstatus, selectedOptionsAuftrag, selectedVermittler].filter(e => e.length != 0).length > 1 &&
+                {[plz, ort, selectedOptionsMarketingkanal, selectedOptionsAngebotsstatus, selectedOptionsAuftrag, selectedVermittler].filter(e => e.length != 0).length > 1 &&
                     <div className="flex items-center align-middle gap-1">
                         <Tooltip className="btnClearAllFilters_tooltip" target="#btnClearAllFilters"
                                  content="Alle Filter zurücksetzen" position="right"/>
@@ -480,13 +528,46 @@ export default function Anfragen({
         },
         {
             field: 'plz',
-            header: 'PLZ',
-            exportHeader: 'PLZ'
+            header: (<div className="th_id flex items-center align-middle gap-0">
+                <div>PLZ</div>
+                <div className="sortButton h-[28px]! w-[28px]!"
+                     onClick={() => {
+                         if (orderBy === 'plz') {
+                             invertSortOrder();
+                         } else {
+                             setOrderBy('plz');
+                         }
+                     }}>
+                    <SortIcon sortOrder={orderBy === 'plz' ? sortOrder : undefined}/>
+                </div>
+            </div>),
+            exportHeader: 'PLZ',
+            filter: testFeaturesAreEnabled(),
+            showFilterMenu: false,
+            filterField: 'plz',
+            filterElement: plzRowFilterTemplate,
+            filterMenuStyle: {width: '5rem'},
         },
         {
             field: 'ort',
-            header: 'Ort',
+            header: (<div className="th_id flex items-center align-middle gap-0">
+                <div>Ort</div>
+                <div className="sortButton h-[28px]! w-[28px]!"
+                     onClick={() => {
+                         if (orderBy === 'ort') {
+                             invertSortOrder();
+                         } else {
+                             setOrderBy('ort');
+                         }
+                     }}>
+                    <SortIcon sortOrder={orderBy === 'ort' ? sortOrder : undefined}/>
+                </div>
+            </div>),
             exportHeader: 'Ort',
+            filter: testFeaturesAreEnabled(),
+            showFilterMenu: false,
+            filterField: 'ort',
+            filterElement: ortRowFilterTemplate,
             body: OrtBodyTemplate
         },
         {
@@ -617,6 +698,14 @@ export default function Anfragen({
         const value = d.target.value;
         setSearchTerm(value);
     };
+    const onPlzChange = (d) => {
+        const value = d.target.value;
+        setPlz(value);
+    };
+    const onOrtChange = (d) => {
+        const value = d.target.value;
+        setOrt(value);
+    };
 
     useEffect(() => {
         const current = debouncedSearchTerm?.trim() ?? "";
@@ -649,7 +738,7 @@ export default function Anfragen({
             let cursor = null;
             const pageSize = 1000;
             do {
-                const page = await fetchAllEntries(selectedYear, selectedMonth?.value, debouncedSearchTerm, selectedOptionsMarketingkanal, selectedOptionsAngebotsstatus, selectedOptionsAuftrag, selectedVermittler, orderBy, sortOrder, pageSize, cursor);
+                const page = await fetchAllEntries(selectedYear, selectedMonth?.value, debouncedSearchTerm, debouncedPlz, debouncedOrt, selectedOptionsMarketingkanal, selectedOptionsAngebotsstatus, selectedOptionsAuftrag, selectedVermittler, orderBy, sortOrder, pageSize, cursor);
                 rows.push(...(page?.eintraege ?? []));
                 cursor = page?.next_cursor ?? null;
             } while (cursor);
