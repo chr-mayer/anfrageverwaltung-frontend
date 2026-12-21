@@ -8,6 +8,7 @@ import 'primeicons/primeicons.css';
 //import 'primereact/resources/primereact.min.css';
 import 'primereact/resources/themes/lara-light-cyan/theme.css';
 import '../assets/Table.css';
+import {usesTestDB} from "../api/axios";
 import emailIcon from "/src/assets/email.png";
 import {Button} from 'primereact/button';
 import {InputText} from 'primereact/inputtext';
@@ -20,7 +21,7 @@ import {Tooltip} from "primereact/tooltip";
 import {useMutation, useQueryClient} from "@tanstack/react-query";
 import {Dialog} from 'primereact/dialog';
 import {createICS, downloadICS} from "../utils/icsHelper.js";
-import {apiBaseUrl, getBgColorOfAngebotsstatus, usesTestDB} from "../utils/helpers";
+import {apiBaseUrl, getBgColorOfAngebotsstatus} from "../utils/helpers";
 
 export default function AnfrageAddEntry({
                                        userInfo,

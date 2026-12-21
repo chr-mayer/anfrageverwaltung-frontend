@@ -1,19 +1,10 @@
 export const apiBaseUrl = import.meta.env.VITE_API_BASE_URL;
 
-export function getBaseUrl() {
-    return import.meta.env.VITE_API_BASE_URL;
-}
 export function devFeaturesAreEnabled() {
     return import.meta.env.VITE_DEV_FEATURES == "true";
 }
 export function testFeaturesAreEnabled() {
     return import.meta.env.VITE_TEST_FEATURES == "true";
-}
-const baseURL = getBaseUrl();
-const prodDomString =import.meta.env.VITE_PROD_DOM_STRING;
-
-export function usesTestDB() {
-    return !(getBaseUrl().includes(prodDomString) || getBaseUrl().includes("backend/api"))
 }
 
 export function utcToLocalString(utcString) {

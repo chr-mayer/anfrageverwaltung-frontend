@@ -15,7 +15,7 @@ const baseURL = getBaseUrl();
 const prodDomString =import.meta.env.VITE_PROD_DOM_STRING;
 
 export function usesTestDB() {
-    return !(getBaseUrl().includes(prodDomString) || getBaseUrl().includes("backend/api"))
+    return !(baseURL.includes(prodDomString) || baseURL.includes("backend"));
 }
 
 export const api = axios.create({

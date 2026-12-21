@@ -159,7 +159,7 @@ export default function Table({ userInfo }) {
             <Toolbar start={startContent}
                      center={tableContent === "Anfragen" && centerContent}
                      end={endContent}
-                     className={"pt-1! pb-2! mb-0.5 bg-[#E5E7EB]! static! top-0!" + (!usesTestDB ? "" : " bg-green-200!")}/>
+                     className={"pt-1! pb-2! mb-0.5 bg-[#E5E7EB]! static! top-0!" + (!usesTestDB() ? "" : " bg-green-200!")}/>
 
             {tableContent === "Anfragen" && <Anfragen userInfo={userInfo}
                                                                       selectedYear={selectedYear}
